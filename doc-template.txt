@@ -1,0 +1,19 @@
+/*
+-- -------------------< SISTEMA DE GESTÃO EDUCACIONAL > -----------------------
+--
+--                      [NOME_DA_CLASSE]
+--
+-- Data Criacao ...........: 02/12/2025
+-- Autor(es) ..............: Amanda Alves Campos
+-- RA ....................: 25616101-5
+-- Curso .................: Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+-- Disciplina ............: Imersão Profissional: Aplicando Orientação a Objetos
+-- Módulo ................: 54-2025
+--
+-- PROJETO => Sistema de Gestão Educacional (SGE) - EduConnect
+--         => [DESCRIÇÃO_ESPECÍFICA]
+--
+-- Ultimas Alteracoes
+-- 02/12/2025 => Criação da classe [NOME_DA_CLASSE].
+-- --------------------------------------------------------------------------
+*/
