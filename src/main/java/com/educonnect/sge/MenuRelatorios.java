@@ -174,7 +174,6 @@ public class MenuRelatorios {
         System.out.println("=".repeat(60));
         System.out.println("Chamando gerarRelatorio() em diferentes tipos de objetos:\n");
         
-        // Usando while loop para demonstrar laços
         int contador = 0;
         while (contador < entidades.size()) {
             Relatorio entidade = entidades.get(contador);
@@ -183,7 +182,6 @@ public class MenuRelatorios {
                              entidade.getClass().getSimpleName());
             System.out.println(">>> Chamando gerarRelatorio()...\n");
             
-            // Polimorfismo em ação: mesmo método, comportamentos diferentes
             System.out.println(entidade.gerarRelatorio());
             System.out.println("\n" + "-".repeat(40) + "\n");
             

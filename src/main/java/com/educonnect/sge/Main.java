@@ -1,9 +1,9 @@
 /*
 -- -------------------< SISTEMA DE GESTÃO EDUCACIONAL > -----------------------
 --
---                      CLASSE MAIN
+--                      MAIN CLASS
 --
--- Data Criacao ...........: 02/12/2025
+-- Data Criacao ...........: 03/12/2025
 -- Autor(es) ..............: Amanda Alves Campos
 -- RA ....................: 25616101-5
 -- Curso .................: Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
@@ -11,7 +11,7 @@
 -- Módulo ................: 54-2025
 --
 -- PROJETO => Sistema de Gestão Educacional (SGE) - EduConnect
---         => Classe principal para demonstração e testes das funcionalidades do sistema
+--         => Demonstração da arquitetura em camadas conforme especificado
 --
 -- Ultimas Alteracoes
 -- 02/12/2025 => Criação da classe Main para teste das entidades básicas.
@@ -21,116 +21,68 @@
 -- 03/12/2025 => Atualização para Fase 4 - implementação de diferença de cursos (herança e polimorfismo).
 -- 03/12/2025 => Atualização para Fase 5 - sistema de autenticação e perfis de usuário (interfaces e abstração).
 -- 03/12/2025 => Atualização para Fase 6 - relatórios e estatísticas (polimorfismo e laços).
+-- 05/12/2025 => Implementação da arquitetura em camadas para Fase 7.
+-- 05/12/2025 => FASE FINAL - Sistema consolidado com menu interativo completo.
 -- --------------------------------------------------------------------------
 */
 package com.educonnect.sge;
 
 import com.educonnect.sge.model.*;
-import java.util.Scanner;
+import com.educonnect.sge.repository.*;
+import com.educonnect.sge.service.*;
+import com.educonnect.sge.ui.*;
 
 public class Main {
     
     public static void main(String[] args) {
         
         System.out.println("=".repeat(60));
-        System.out.println("       SISTEMA DE GESTÃO EDUCACIONAL (SGE) - EduConnect");
-        System.out.println("                 Relatórios e Estatísticas");
+        System.out.println("            SISTEMA DE GESTAO EDUCACIONAL - SGE");
+        System.out.println("                       EduConnect");
         System.out.println("=".repeat(60));
         
-        Scanner scanner = new Scanner(System.in);
+        // 1. CAMADA REPOSITORY (armazenamento temporário em listas)
+        System.out.println("REPOSITORY: Inicializando armazenamento temporario...");
+        AlunoRepository alunoRepo = new AlunoRepository();
+        ProfessorRepository professorRepo = new ProfessorRepository();
+        CursoRepository cursoRepo = new CursoRepository();
+        TurmaRepository turmaRepo = new TurmaRepository();
         
-        // Menu principal
-        boolean continuar = true;
-        while (continuar) {
-            System.out.println("\nMENU PRINCIPAL");
-            System.out.println("1. Sistema de Relatórios");
-            System.out.println("2. Demonstração de Polimorfismo de Relatórios");
-            System.out.println("3. Teste Rápido das Fases Anteriores");
-            System.out.println("0. Sair");
-            System.out.print("Escolha uma opção: ");
-            
-            int opcao = scanner.nextInt();
-            scanner.nextLine();
-            
-            switch (opcao) {
-                case 1:
-                    // Sistema completo de relatórios
-                    MenuRelatorios menuRelatorios = new MenuRelatorios();
-                    menuRelatorios.exibirMenu();
-                    break;
-                    
-                case 2:
-                    // Demonstração rápida de polimorfismo
-                    demonstracaoPolimorfismo();
-                    break;
-                    
-                case 3:
-                    // Teste das funcionalidades anteriores
-                    testeRapidoFasesAnteriores();
-                    break;
-                    
-                case 0:
-                    continuar = false;
-                    System.out.println("Obrigado por usar o SGE EduConnect!");
-                    break;
-                    
-                default:
-                    System.out.println("Opção inválida!");
-            }
-            
-            if (continuar) {
-                System.out.print("\nPressione ENTER para continuar...");
-                scanner.nextLine();
-            }
-        }
+        // 2. CAMADA SERVICE (regras de negócio)
+        System.out.println("SERVICE: Inicializando regras de negocio...");
+        AlunoService alunoService = new AlunoService(alunoRepo);
+        RelatorioService relatorioService = new RelatorioService(alunoRepo, professorRepo, cursoRepo);
         
-        scanner.close();
-    }
-
-    // Demonstração rápida de polimorfismo com relatórios
-    private static void demonstracaoPolimorfismo() {
-        System.out.println("\nDEMONSTRAÇÃO DE POLIMORFISMO - RELATÓRIOS");
-        System.out.println("=".repeat(50));
+        // 3. DADOS DE EXEMPLO
+        System.out.println("MODEL: Criando entidades de exemplo...");
+        carregarDados(alunoService, professorRepo, cursoRepo);
         
-        // Criando diferentes objetos que implementam Relatorio
-        Relatorio[] entidades = {
-            new Aluno("Ana Silva", "ana.silva", "senha123", "2024001", "ADS"),
-            new Professor("Carlos Costa", "carlos.costa", "prof123", "Java", "PROF001"),
-            new CursoPresencial("Engenharia de Software", "ES001", 2800, "Lab-A"),
-            new CursoEAD("Gestão de Projetos", "GP001", 1600, "Teams")
-        };
+        // 4. CAMADA UI (menu principal consolidado)
+        System.out.println("UI: Iniciando sistema consolidado...");
+        System.out.println();
         
-        // Polimorfismo em ação: mesmo método, comportamentos diferentes
-        for (int i = 0; i < entidades.length; i++) {
-            System.out.println("\n>>> Entidade " + (i + 1) + " - " + 
-                             entidades[i].getClass().getSimpleName());
-            System.out.println(entidades[i].gerarRelatorio());
-            System.out.println("-".repeat(30));
-        }
-        
-        System.out.println("\nPOLIMORFISMO DEMONSTRADO COM SUCESSO!");
-        System.out.println("O mesmo método gerarRelatorio() executou " + 
-                         entidades.length + " comportamentos diferentes!");
+        MenuPrincipal menu = new MenuPrincipal(alunoRepo, professorRepo, cursoRepo, turmaRepo, alunoService, relatorioService);
+        menu.iniciar();
     }
     
-    // Teste rápido das funcionalidades de fases anteriores
-    private static void testeRapidoFasesAnteriores() {
-        System.out.println("\nTESTE RÁPIDO - FASES ANTERIORES");
-        System.out.println("=".repeat(50));
+    private static void carregarDados(AlunoService alunoService, 
+                                     ProfessorRepository profRepo, 
+                                     CursoRepository cursoRepo) {
         
-        // Fase 5 - Autenticação
-        System.out.println("Fase 5 - Testando Autenticação:");
-        Aluno aluno = new Aluno("João Silva", "joao", "123", "2025001", "ADS");
-        System.out.println("Login correto: " + aluno.autenticar("joao", "123"));
-        System.out.println("Login incorreto: " + aluno.autenticar("joao", "456"));
+        // Alunos
+        Aluno aluno1 = new Aluno("João Silva", "joao", "123", "ALU001", "ADS");
+        Aluno aluno2 = new Aluno("Maria Santos", "maria", "456", "ALU002", "Engenharia");
+        alunoService.cadastrarAluno(aluno1);
+        alunoService.cadastrarAluno(aluno2);
         
-        // Fase 4 - Herança e Polimorfismo
-        System.out.println("\nFase 4 - Testando Herança:");
-        CursoPresencial cursoP = new CursoPresencial("ADS", "ADS001", 2400, "Lab-101");
-        CursoEAD cursoE = new CursoEAD("GTI", "GTI001", 1800, "Moodle");
-        System.out.println("✅ " + cursoP.detalharCurso());
-        System.out.println("✅ " + cursoE.detalharCurso());
+        // Professores  
+        Professor prof1 = new Professor("Dr. Carlos", "carlos", "prof123", "Programação", "PROF001");
+        profRepo.save(prof1);
         
-        System.out.println("\nTodas as fases funcionando corretamente!");
+        // Cursos
+        Curso curso1 = new Curso("Análise e Desenvolvimento de Sistemas", "ADS001", 2400);
+        cursoRepo.save(curso1);
+        
+        System.out.println("Dados carregados nas camadas");
     }
 }
